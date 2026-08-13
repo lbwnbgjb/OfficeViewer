@@ -7,7 +7,7 @@
 
 ##  项目简介
 
-这是一个 Android 示例项目，演示了如何在应用中直接预览各类 Office 文档（如 `.docx`、`.xlsx`、`.pptx` 和 PDF）。适合需要为应用集成文档预览功能的开发者参考学习。
+这是一个 Android 示例项目，演示了如何在应用中直接预览各类 Office 文档（如 `.docx`、`.xlsx`、`.pptx` 和 PDF），音频文件，以及md文件。适合需要为应用集成文档预览功能的开发者参考学习。
 
 项目的核心是一个自定义的 `OfficeViewer` 控件，它基于 Android 的 `WebView`，并利用了强大的 [JitViewer](https://www.npmjs.com/package/jit-viewer) JavaScript SDK 来实现文档渲染。
 
@@ -21,6 +21,8 @@
     - PowerPoint（`.pptx`、`.ppt`）
     - PDF（`.pdf`）
     - 文本文件（`.txt`、`.csv`、`.md`）
+    - 音乐文件
+    - CAD图
     - 更多格式...
 - 通过系统文件选择器选取文件
 - 集成现代 Android `Activity Result API`
