@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>OfficeViewer</title>
+
+    <!--
+      jit-viewer 开源地址: https://github.com/jitOffice/jit-viewer-sdk
+      默认通过 CDN 加载（需要联网）。若需完全离线，请将以下两个文件下载到
+      app/src/main/assets/office_viewer/ 目录，并把下方两行 src/href 改为相对路径：
+        <link rel="stylesheet" href="office_viewer/jit-viewer.min.css">
+        <script src="office_viewer/jit-viewer.min.js"></script>
+    -->
+    <link rel="stylesheet" href="https://unpkg.com/jit-viewer@1.5.0/dist/iife/jit-viewer.min.css" />
+    <script src="https://unpkg.com/jit-viewer@1.5.0/dist/iife/jit-viewer.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #viewer {
+            width: 100%;
+            height: 100%;
+        }
+        #status {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="viewer"></div>
+    <div id="status"></div>
+
+    <script>
+        window.__viewer = null;
+        window.__pageReady = false;
+
+        // Android 注入的桥接对象，由 OfficeViewer.kt 中 @JavascriptInterface 标注的 JsBridge 提供
+        var Bridge = (typeof AndroidBridge !== 'undefined') ? AndroidBridge : null;
+
+        function __showStatus(msg) {
+            var el = document.getElementById('status');
+            el.style.display = 'block';
+            el.textContent = msg;
+        }
+        function __hideStatus() {
+            document.getElementById('status').style.display = 'none';
+        }
+
+        // base64(UTF-8) -> 字符串
+        function __decodeB64Str(b64) {
+            if (!b64) return '';
+            try {
+                return decodeURIComponent(escape(atob(b64)));
+            } catch (e) {
+                try { return atob(b64); } catch (e2) { return ''; }
+            }
+        }
+
+        // base64 -> ArrayBuffer
+        function __b64ToArrayBuffer(b64) {
+            var bin = atob(b64);
+            var len = bin.length;
+            var bytes = new Uint8Array(len);
+            for (var i = 0; i < len; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function __destroyViewer() {
+            if (window.__viewer) {
+                try { window.__viewer.destroy(); } catch (e) {}
+                window.__viewer = null;
+            }
+            document.getElementById('viewer').innerHTML = '';
+        }
+
+        function __ensureSdk(onOk, onFail) {
+            if (typeof JitViewer !== 'undefined' && JitViewer && JitViewer.createViewer) {
+                onOk();
+            } else {
+                if (onFail) onFail('jit-viewer SDK 未加载，请检查网络或改为本地资源');
+            }
+        }
+
+        /**
+         * 打开本地文件（Android 读取文件为 base64 后注入）
+         * @param b64Data  文件内容的 base64
+         * @param b64Name  文件名的 base64(UTF-8)
+         * @param mime     MIME 类型
+         * @param theme     'light' | 'dark'
+         * @param toolbar   是否显示工具栏
+         */
+        window.__openOfficeFile = function (b64Data, b64Name, mime, theme, toolbar) {
+            __ensureSdk(function () {
+                try {
+                    __destroyViewer();
+                    __hideStatus();
+                    var filename = __decodeB64Str(b64Name) || 'document';
+                    var buffer = __b64ToArrayBuffer(b64Data);
+                    var type = mime || 'application/octet-stream';
+                    var file = new File([buffer], filename, { type: type });
+
+                    window.__viewer = JitViewer.createViewer({
+                        file: file,
+                        filename: filename,
+                        toolbar: toolbar !== false,
+                        theme: theme || 'light',
+                        width: '100%',
+                        height: '100%',
+                        onReady: function () { if (Bridge) Bridge.onReady(); },
+                        onLoad: function () { if (Bridge) Bridge.onLoaded(); },
+                        onError: function (err) {
+                            if (Bridge) Bridge.onError(String(err && err.message ? err.message : err));
+                        }
+                    });
+                    window.__viewer.mount('#viewer');
+                } catch (e) {
+                    if (Bridge) Bridge.onError(String(e && e.message ? e.message : e));
+                }
+            }, function (msg) {
+                __showStatus(msg);
+                if (Bridge) Bridge.onError(msg);
+            });
+        };
+
+        /**
+         * 通过 URL 打开远程文件
+         */
+        window.__openOfficeUrl = function (url, b64Name, theme, toolbar) {
+            __ensureSdk(function () {
+                try {
+                    __destroyViewer();
+                    __hideStatus();
+                    var filename = __decodeB64Str(b64Name) || '';
+                    var opts = {
+                        file: url,
+                        filename: filename,
+                        toolbar: toolbar !== false,
+                        theme: theme || 'light',
+                        width: '100%',
+                        height: '100%',
+                        onReady: function () { if (Bridge) Bridge.onReady(); },
+                        onLoad: function () { if (Bridge) Bridge.onLoaded(); },
+                        onError: function (err) {
+                            if (Bridge) Bridge.onError(String(err && err.message ? err.message : err));
+                        }
+                    };
+                    window.__viewer = JitViewer.createViewer(opts);
+                    window.__viewer.mount('#viewer');
+                } catch (e) {
+                    if (Bridge) Bridge.onError(String(e && e.message ? e.message : e));
+                }
+            }, function (msg) {
+                __showStatus(msg);
+                if (Bridge) Bridge.onError(msg);
+            });
+        };
+
+        // 通知 Android 页面已就绪
+        window.addEventListener('load', function () {
+            window.__pageReady = true;
+            if (Bridge && Bridge.onPageReady) Bridge.onPageReady();
+        });
+    </script>
+</body>
+</html>
