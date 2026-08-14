@@ -44,6 +44,12 @@ import java.util.concurrent.Executors
  * 1. jit-viewer 默认通过 CDN 加载，需要联网及 INTERNET 权限；如需离线请参考
  *    assets/office_viewer.html 顶部注释将 SDK 文件改为本地资源。
  * 2. 宿主 Activity/Fragment 的生命周期需转发到 [onResume]/[onPause]/[onDestroy]。
+ *
+ *
+ *
+ * @author Creeper
+ * @contact wli798197@gmail.com, 3421514864@qq.com
+ * @since 2026.8.13
  */
 class OfficeViewer @JvmOverloads constructor(
     context: Context,
