@@ -79,7 +79,7 @@ app/src/main/
 1. Clone 本仓库：
 
    ```bash
-   git clone https://github.com/yourusername/your-repo-name.git
+   git clone https://github.com/lbwnbgjb/OfficeViewer.git
    ```
 
 2. 用 Android Studio 打开项目
