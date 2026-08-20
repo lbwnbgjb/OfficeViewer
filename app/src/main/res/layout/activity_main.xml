@@ -1,29 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:orientation="vertical"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:layout_height="match_parent">
 
-    <TextView
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
         android:layout_width="match_parent"
-        android:gravity="center"
-        android:layout_marginTop="60dp"
-        android:layout_height="wrap_content"
-        android:text="点击按钮可以导入文件"
-        />
+        android:layout_height="match_parent"
+        android:background="@mipmap/wallpaper_light" />
 
-
-
-    <Button
-        android:id="@+id/btn_dr"
+    <!-- 液态玻璃 Tab 栏（自包含玻璃底板 + 弹性指示器 + Tab 文字） -->
+    <com.creeper.docviewer.view.LiquidTabLayout
+        android:id="@+id/liquidTabLayout"
         android:layout_width="match_parent"
-        android:layout_marginTop="300dp"
-        android:layout_marginHorizontal="40dp"
-        android:layout_height="wrap_content"
-        android:text="导入"/>
+        android:layout_height="80dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="26dp"
+        app:lt_tabCount="2"
+        app:lt_tabDrawable0="@drawable/ic_home"
+        app:lt_tabDrawable1="@drawable/ic_profile"
+        app:lt_barCornerRadius="66dp"
+        app:lt_tabTitles="首页,我的" />
 
-</LinearLayout>
+</FrameLayout>

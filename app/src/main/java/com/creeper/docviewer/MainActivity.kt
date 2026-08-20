@@ -4,11 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.creeper.docviewer.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -18,7 +17,6 @@ class MainActivity : AppCompatActivity() {
     private val pickFileLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        // 这个回调会在用户选择文件后执行
         if (result.resultCode == Activity.RESULT_OK) {
             val fileUri: Uri? = result.data?.data
             fileUri?.let {
@@ -27,31 +25,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // 一行搞定：绑定 ViewPager + Tab 联动
+        binding.liquidTabLayout.attachToViewPager(binding.viewPager)
+
+        // 可选：监听 Tab 选中事件
+        binding.liquidTabLayout.setOnTabSelectedListener { position ->
+            Log.d("LiquidTabLayout", "Tab selected: $position")
         }
 
-        binding.btnDr.setOnClickListener {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "*/*"
-            }
-            pickFileLauncher.launch(intent)
-        }
+        // 可选：动态修改 Tab 标题
+        // binding.liquidTabLayout.setTabTitles(arrayOf("文档", "设置"))
 
+        // 可选：手动切换 Tab
+        // binding.liquidTabLayout.selectTab(1)
     }
 
-
-
-
-
-
+    private fun openFilePicker() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        }
+        pickFileLauncher.launch(intent)
+    }
 }

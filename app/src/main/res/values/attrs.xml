@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="LiquidTabLayout">
+        <!-- Tab -->
+        <attr name="lt_tabCount" format="integer" />
+        <attr name="lt_tabTitles" format="string" />
+        <attr name="lt_selectedTextColor" format="color" />
+        <attr name="lt_unselectedTextColor" format="color" />
+        <attr name="lt_textSize" format="dimension" />
+        <attr name="lt_tabDrawable0" format="reference" />
+        <attr name="lt_tabDrawable1" format="reference" />
+        <attr name="lt_tabDrawable2" format="reference" />
+        <attr name="lt_tabDrawable3" format="reference" />
+        <attr name="lt_tabDrawable4" format="reference" />
+        <attr name="lt_tabDrawable5" format="reference" />
+
+        <!-- 指示器 -->
+        <attr name="lt_indicatorCornerRadius" format="dimension" />
+        <attr name="lt_indicatorBlurRadius" format="float" />
+        <attr name="lt_indicatorRefractionHeight" format="dimension" />
+        <attr name="lt_indicatorDispersion" format="float" />
+        <attr name="lt_indicatorTintAlpha" format="float" />
+
+        <!-- 底板 -->
+        <attr name="lt_barCornerRadius" format="dimension" />
+        <attr name="lt_barBlurRadius" format="float" />
+        <attr name="lt_barRefractionHeight" format="dimension" />
+        <attr name="lt_barTintAlpha" format="float" />
+    </declare-styleable>
+
+</resources>

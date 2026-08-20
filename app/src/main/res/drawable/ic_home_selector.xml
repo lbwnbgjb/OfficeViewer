@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  使用说明：
+  1. 将 ic_home.xml、ic_profile.xml 放入 res/drawable/ 目录
+  2. 将 ic_home_selector.xml、ic_profile_selector.xml 也放入 res/drawable/ 目录
+  3. 在布局中引用 selector 即可实现 Tab 切换图标颜色效果：
+
+     app:lt_tabDrawable0="@drawable/ic_home_selector"
+     app:lt_tabDrawable1="@drawable/ic_profile_selector"
+
+  4. 颜色值在 res/values/colors.xml 中定义：
+     <color name="tab_selected">#FF6200EE</color>
+     <color name="tab_unselected">#FF757575</color>
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24.0"
+    android:viewportHeight="24.0">
+    <path
+        android:fillColor="#FF6200EE"
+        android:pathData="M10,20v-6h4v6h5v-8h3L12,3 2,12h3v8z"/>
+</vector>
