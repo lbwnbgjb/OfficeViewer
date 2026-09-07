@@ -34,6 +34,11 @@ class OfficeViewerActivity : AppCompatActivity() {
             insets
         }
 
+        val filePath = intent.getStringExtra(EXTRA_FILE_PATH)
+        if (!filePath.isNullOrEmpty()) {
+            officeViewer.openFile(filePath)
+            return
+        }
         val uriString = intent.getStringExtra(EXTRA_URI)
         if (uriString.isNullOrEmpty()) {
             finish()
@@ -87,11 +92,19 @@ class OfficeViewerActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_URI = "extra_uri"
+        private const val EXTRA_FILE_PATH = "extra_file_path"
 
         fun launch(context: Context, uri: Uri) {
             context.startActivity(
                 Intent(context, OfficeViewerActivity::class.java)
                     .putExtra(EXTRA_URI, uri.toString())
+            )
+        }
+
+        fun launch(context: Context, filePath: String) {
+            context.startActivity(
+                Intent(context, OfficeViewerActivity::class.java)
+                    .putExtra(EXTRA_FILE_PATH, filePath)
             )
         }
     }

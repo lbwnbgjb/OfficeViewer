@@ -3,11 +3,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/viewPager"
+    <!-- 液态玻璃采样源：与 ViewPager2 平级，不含 glass view，不会循环采样 -->
+    <FrameLayout
+        android:id="@+id/fl_glass_source"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@mipmap/wallpaper_light" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <!-- 液态玻璃 Tab 栏（自包含玻璃底板 + 弹性指示器 + Tab 文字） -->
     <com.creeper.docviewer.view.LiquidTabLayout
