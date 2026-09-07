@@ -31,7 +31,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 一行搞定：绑定 ViewPager + Tab 联动
+        // 设置液态玻璃采样源（壁纸背景层），然后绑定 ViewPager + Tab 联动
+        binding.liquidTabLayout.setGlassSource(binding.flGlassSource)
         binding.liquidTabLayout.attachToViewPager(binding.viewPager)
 
         // 可选：监听 Tab 选中事件

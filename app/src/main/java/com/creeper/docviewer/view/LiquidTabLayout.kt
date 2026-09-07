@@ -88,7 +88,8 @@ class LiquidTabLayout @JvmOverloads constructor(
     private var selectedPosition: Int = 0
     private var viewPager: ViewPager2? = null
     private var onTabSelectedListener: ((Int) -> Unit)? = null
-    private var tabDrawableIds: IntArray = IntArray(0) // Tab 图标 drawable 资源 ID
+    private var tabDrawableIds: IntArray = IntArray(0)
+    private var glassSource: android.view.ViewGroup? = null
 
     init {
         // 解析 XML 自定义属性
@@ -253,10 +254,11 @@ class LiquidTabLayout @JvmOverloads constructor(
             vp.adapter = TabPagerAdapter(context as FragmentActivity)
         }
 
-        // 绑定液态玻璃采样源
+        // 绑定液态玻璃采样源：优先使用外部指定的采样源，否则回退到 ViewPager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            glassBackground.bind(vp)
-            indicator.bind(vp)
+            val source = glassSource ?: vp
+            glassBackground.bind(source)
+            indicator.bind(source)
         }
 
         // 监听页面滚动：驱动指示器跟手 + 更新选中态
@@ -302,6 +304,11 @@ class LiquidTabLayout @JvmOverloads constructor(
     /** 设置 Tab 选中监听器 */
     fun setOnTabSelectedListener(listener: (Int) -> Unit) {
         onTabSelectedListener = listener
+    }
+
+    /** 设置液态玻璃采样源（需在 attachToViewPager 之前调用） */
+    fun setGlassSource(view: android.view.ViewGroup) {
+        glassSource = view
     }
 
     /** 选中指定 Tab（带动画） */
