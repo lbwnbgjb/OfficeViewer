@@ -2,12 +2,17 @@ package com.creeper.docviewer
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.creeper.docviewer.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -27,9 +32,27 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        enableEdgeToEdge()
+        binding.liquidTabLayout.let { bar ->       //使底部控件抬高而不让整个根布局抬高
+            ViewCompat.setOnApplyWindowInsetsListener(bar) { v, insets ->
+                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                (v.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin = bars.bottom
+                v.requestLayout()
+                insets
+            }
+        }
+        window.setStatusBarColor(Color.TRANSPARENT)
+        window.setNavigationBarColor(Color.TRANSPARENT)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setNavigationBarContrastEnforced(false)
+            window.setStatusBarContrastEnforced(false)
+        }
+
+
 
         // 设置液态玻璃采样源（壁纸背景层），然后绑定 ViewPager + Tab 联动
         binding.liquidTabLayout.setGlassSource(binding.flGlassSource)
